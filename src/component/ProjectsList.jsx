@@ -39,7 +39,7 @@ const ProjectRow = ({ projectKey, t, index, reduceMotion, memberId }) => (
   </motion.li>
 );
 
-const ProjectsList = ({ projects, t, memberId }) => {
+const ProjectsList = ({ projects, t, memberId, className = "" }) => {
   const prefersReducedMotion = useReducedMotion();
   const listRef = useRef(null);
 
@@ -73,7 +73,7 @@ const ProjectsList = ({ projects, t, memberId }) => {
   const downDisabled = !isScrollable || atBottom;
 
   return (
-    <div className="w-full mt-4 sm:mt-5 text-left shrink-0">
+    <div className={`w-full text-left shrink-0 ${className || "mt-4 sm:mt-5"}`}>
       <div className="flex items-center justify-between mb-2 sm:mb-2.5">
         <h2 className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">
           {t("ProjectHeading.involved")}
@@ -107,55 +107,57 @@ const ProjectsList = ({ projects, t, memberId }) => {
         )}
       </div>
 
-      <div className="flex items-center justify-center gap-2 mt-2">
-        <button
-          type="button"
-          onClick={handleScrollUp}
-          disabled={upDisabled}
-          aria-label="Scroll up"
-          aria-disabled={upDisabled}
-          className={`flex items-center justify-center w-8 h-8 rounded-full border shadow-md transition-colors duration-200
-            ${
-              upDisabled
-                ? "bg-slate-50 border-slate-100 cursor-not-allowed opacity-50"
-                : "bg-white border-slate-200 hover:bg-blue-50 hover:border-blue-200"
-            }`}
-        >
-          <svg
-            className={`w-4 h-4 ${upDisabled ? "text-slate-300" : "text-blue-500"}`}
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth={2.5}
+      {isScrollable && (
+        <div className="flex items-center justify-center gap-2 mt-2">
+          <button
+            type="button"
+            onClick={handleScrollUp}
+            disabled={upDisabled}
+            aria-label="Scroll up"
+            aria-disabled={upDisabled}
+            className={`flex items-center justify-center w-8 h-8 rounded-full border shadow-md transition-colors duration-200
+              ${
+                upDisabled
+                  ? "bg-slate-50 border-slate-100 cursor-not-allowed opacity-50"
+                  : "bg-white border-slate-200 hover:bg-blue-50 hover:border-blue-200"
+              }`}
           >
-            <path strokeLinecap="round" strokeLinejoin="round" d="M5 15l7-7 7 7" />
-          </svg>
-        </button>
+            <svg
+              className={`w-4 h-4 ${upDisabled ? "text-slate-300" : "text-blue-500"}`}
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2.5}
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" d="M5 15l7-7 7 7" />
+            </svg>
+          </button>
 
-        <button
-          type="button"
-          onClick={handleScrollDown}
-          disabled={downDisabled}
-          aria-label="Scroll down"
-          aria-disabled={downDisabled}
-          className={`flex items-center justify-center w-8 h-8 rounded-full border shadow-md transition-colors duration-200
-            ${
-              downDisabled
-                ? "bg-slate-50 border-slate-100 cursor-not-allowed opacity-50"
-                : "bg-white border-slate-200 hover:bg-blue-50 hover:border-blue-200"
-            }`}
-        >
-          <svg
-            className={`w-4 h-4 ${downDisabled ? "text-slate-300" : "text-blue-500"}`}
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth={2.5}
+          <button
+            type="button"
+            onClick={handleScrollDown}
+            disabled={downDisabled}
+            aria-label="Scroll down"
+            aria-disabled={downDisabled}
+            className={`flex items-center justify-center w-8 h-8 rounded-full border shadow-md transition-colors duration-200
+              ${
+                downDisabled
+                  ? "bg-slate-50 border-slate-100 cursor-not-allowed opacity-50"
+                  : "bg-white border-slate-200 hover:bg-blue-50 hover:border-blue-200"
+              }`}
           >
-            <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-          </svg>
-        </button>
-      </div>
+            <svg
+              className={`w-4 h-4 ${downDisabled ? "text-slate-300" : "text-blue-500"}`}
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2.5}
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+        </div>
+      )}
     </div>
   );
 };
